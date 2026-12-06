@@ -51,7 +51,15 @@ export function useProTableScrollY(
       }
 
       cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
+      // 双路径写入：先同步执行（强制同步布局拿当前帧几何），再排 rAF 复算一次。
+      // 嵌入式浏览器 / 后台标签的 renderer 会被 Chrome 冻结（rAF 与 ResizeObserver
+      // 停发，见 webview hardening b99c0be1）——只走 rAF 时高度写入永不执行，
+      // 表格永远缩在 scroll.y 的初始 100px（"列表不撑满"的复发根因）。
+      measureAndFill();
+      rafId = requestAnimationFrame(measureAndFill);
+    };
+
+    const measureAndFill = () => {
         const tableBody = container.querySelector('.ant-table-body') as HTMLElement | null;
         if (!tableBody) return;
 
@@ -100,7 +108,6 @@ export function useProTableScrollY(
         } else {
           tableBody.style.overflowY = 'auto';
         }
-      });
     };
 
     // 多次延迟重试，确保 ProTable 异步渲染完成

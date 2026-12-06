@@ -290,3 +290,67 @@ html:not(.dark) .ant-switch[aria-checked='false'] .ant-switch-inner > span {
 .ant-input-affix-wrapper-textarea-with-clear-btn .ant-input-clear-icon {
   inset-inline-end: 14px;
 }
+
+/* ============================================================
+ * antdv Table 视觉对齐 vxe-grid
+ * ------------------------------------------------------------
+ * 背景：列表页统一用 VxeGrid，但抽屉/少数页面仍用 a-table，两者表头
+ * 底色、字号、行高、分隔线和 hover 观感不一致。这里用 vxe 的主题变量
+ * 做一次全局对齐（vxe 变量缺失时回落到 vben 设计令牌），仅改视觉。
+ * 注意：Drawer 会 teleport 到 body，不在 .ant-app 内，因此用 body 作用域。
+ * ============================================================ */
+body .ant-table-wrapper .ant-table {
+  font-size: 13px;
+}
+
+body .ant-table-wrapper .ant-table .ant-table-thead > tr > th {
+  height: 40px;
+  padding: 8px;
+  background-color: var(
+    --vxe-ui-table-header-background-color,
+    hsl(var(--accent))
+  );
+  background-image: linear-gradient(
+    var(--vxe-ui-table-border-color, hsl(var(--border))),
+    var(--vxe-ui-table-border-color, hsl(var(--border)))
+  );
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 100% 1px;
+  color: var(--vxe-ui-table-header-font-color, hsl(var(--muted-foreground)));
+  font-size: 13px;
+  font-weight: 700;
+  border-bottom: 0;
+  border-radius: 0;
+}
+
+/* antd 表头列之间的竖分隔线在 vxe 中不存在 */
+body .ant-table-wrapper .ant-table .ant-table-thead > tr > th::before {
+  display: none !important;
+}
+
+body .ant-table-wrapper .ant-table .ant-table-tbody > tr > td {
+  height: 40px;
+  padding: 6px 8px;
+  font-size: 13px;
+  border-bottom: 0;
+  background-image: linear-gradient(
+    var(--vxe-ui-table-border-color, hsl(var(--border))),
+    var(--vxe-ui-table-border-color, hsl(var(--border)))
+  );
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 100% 1px;
+}
+
+body
+  .ant-table-wrapper
+  .ant-table
+  .ant-table-tbody
+  > tr.ant-table-row:hover
+  > td {
+  background-color: var(
+    --vxe-ui-table-row-hover-background-color,
+    hsl(var(--accent))
+  );
+}

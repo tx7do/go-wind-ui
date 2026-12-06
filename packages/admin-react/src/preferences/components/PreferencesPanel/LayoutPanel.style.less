@@ -53,7 +53,7 @@
 
       &:focus,
       &.ant-input-affix-wrapper-focused,
-      &.ant-select-focused .ant-select-selector {
+      &.ant-select-focused {
         border-color: var(--ant-color-primary);
         box-shadow: 0 0 0 2px var(--ant-color-primary-bg);
       }
@@ -62,11 +62,6 @@
       &.ant-select-disabled {
         background: var(--ant-color-fill-secondary);
         cursor: not-allowed;
-      }
-
-      .ant-select-selector {
-        background: transparent;
-        border: none;
       }
     }
   }
@@ -717,7 +712,7 @@
       // 暗色聚焦：只保留主色边框，去掉通用规则里的外发光（与全局暗色聚焦规则一致）
       &:focus,
       &.ant-input-affix-wrapper-focused,
-      &.ant-select-focused .ant-select-selector {
+      &.ant-select-focused {
         border-color: var(--ant-color-primary);
         box-shadow: none;
       }
@@ -726,11 +721,6 @@
       &.ant-select-disabled {
         background: var(--ant-color-fill-secondary);
         color: var(--ant-color-text-secondary);
-      }
-
-      .ant-select-selector {
-        background: transparent !important;
-        color: var(--ant-color-text) !important;
       }
     }
   }

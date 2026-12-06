@@ -1,7 +1,7 @@
 import {useMemo, useState, useEffect} from 'react';
 import {theme as antdTheme, type ThemeConfig, type MappingAlgorithm} from 'antd';
 
-import {darkThemeComponents, darkThemeTokens, lightThemeComponents} from '../config';
+import {darkThemeComponents, darkThemeTokens, lightThemeComponents, lightThemeTokens} from '../config';
 import {SECONDARY_TEXT_DARK, SECONDARY_TEXT_LIGHT} from '../config/constants';
 import {mixColor} from '../../utils/color';
 import {usePreferencesStore} from '../store';
@@ -47,8 +47,12 @@ export const useThemeConfig = (): ThemeConfig => {
             colorTextDescription: effectiveIsDark ? SECONDARY_TEXT_DARK : SECONDARY_TEXT_LIGHT,
             borderRadius: Number.parseInt(theme.radius) || 6,
         };
-        // 与全局 ThemeProvider 保持同一份暗色色阶，避免内层 ConfigProvider 覆盖外层
-        if (effectiveIsDark) Object.assign(tokens, darkThemeTokens);
+        // 与全局 ThemeProvider 保持同一份明暗色阶，避免内层 ConfigProvider 覆盖外层
+        if (effectiveIsDark) {
+            Object.assign(tokens, darkThemeTokens);
+        } else {
+            Object.assign(tokens, lightThemeTokens);
+        }
 
         return {
             algorithm: algorithms.length > 0 ? algorithms : antdTheme.defaultAlgorithm,
