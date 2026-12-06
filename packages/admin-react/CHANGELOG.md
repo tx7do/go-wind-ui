@@ -1,5 +1,13 @@
 # @go-wind/admin-react
 
+## 0.3.2
+
+### Patch Changes
+
+- [`4a46350`](https://github.com/tx7do/go-wind-ui/commit/4a463504c57356e0d29688f2428064c1d1695975) Thanks [@tx7do](https://github.com/tx7do)! - 偏好面板/主题两修：①useThemeConfig 亮色态此前只暗色叠加 darkThemeTokens、亮色不叠加 lightThemeTokens，内层 ConfigProvider 场景亮色回落到 antd 默认 token，与全局 ThemeProvider 观感漂移——亮色同样叠加 lightThemeTokens 对齐；②LayoutPanel 样式收敛（去掉冗余覆盖，跟随 token 体系）。
+
+- [`4a46350`](https://github.com/tx7do/go-wind-ui/commit/4a463504c57356e0d29688f2428064c1d1695975) Thanks [@tx7do](https://github.com/tx7do)! - useProTableScrollY 高度写入改双路径：同步执行 + rAF 复算一次。此前只有 rAF 一条路——嵌入式浏览器（IAB webview）/后台标签的 renderer 会被 Chromium 冻结（rAF 与 ResizeObserver 停发，webview hardening b99c0be1 同源问题），表格高度写入永不执行，列表永远缩在 scroll.y 初始 100px（"列表不撑满"复发根因；2026-12-06 冻结态实测：visibility=visible 但 rAF 零触发，同步写入立即生效）。ListTable 内置撑满接管同样受益。
+
 ## 0.3.1
 
 ### Patch Changes
