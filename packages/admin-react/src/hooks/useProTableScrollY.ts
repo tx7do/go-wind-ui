@@ -60,6 +60,9 @@ export function useProTableScrollY(
     };
 
     const measureAndFill = () => {
+        // 容器在 effect 与 resize 两层作用域都不可见（ref 可能已换绑），自取一次。
+        const container = containerRef.current;
+        if (!container) return;
         const tableBody = container.querySelector('.ant-table-body') as HTMLElement | null;
         if (!tableBody) return;
 
