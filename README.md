@@ -1,5 +1,9 @@
 # go-wind-ui
 
+
+[![Last Commit](https://img.shields.io/github/last-commit/tx7do/go-wind-ui?style=flat-square)](https://github.com/tx7do/go-wind-ui/commits/main)
+[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)](https://makeapullrequest.com)
+
 Framework-generic admin UI building blocks from the [GoWind](https://github.com/tx7do/go-wind-admin) ecosystem — components that only depend on Vue / Element Plus / vxe-table, never on any particular backend convention.
 
 | Package | Description | Status |
