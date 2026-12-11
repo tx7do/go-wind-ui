@@ -16,5 +16,8 @@ export * from './transport/sse';
 // 本地存储抽象（StorageManager，namespace 前缀）
 export * from './storage';
 
+// 会话机制（空闲看门狗：等保「登录连接超时自动退出」的前端半边）
+export * from './session';
+
 // 框架无关工具（tree/merge/color/date/crypto 参数化/download/state-handler 等）
 export * from './utils';
