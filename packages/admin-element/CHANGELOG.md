@@ -1,5 +1,12 @@
 # @go-wind/admin-element
 
+## 0.1.3
+
+### Patch Changes
+
+- Updated dependencies [[`7c6894a`](https://github.com/tx7do/go-wind-ui/commit/7c6894af580a7c563104504ad969a79b9a13b798)]:
+  - @go-wind/admin-core@0.2.0
+
 ## 0.1.2
 
 ### Patch Changes
