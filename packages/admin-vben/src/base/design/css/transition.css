@@ -234,3 +234,42 @@
     0.2s padding-top ease-in-out,
     0.2s margin-top ease-in-out;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-up-enter-active,
+  .slide-up-leave-active,
+  .slide-up-move,
+  .slide-down-enter-active,
+  .slide-down-leave-active,
+  .slide-down-move,
+  .slide-left-enter-active,
+  .slide-left-leave-active,
+  .slide-left-move,
+  .slide-right-enter-active,
+  .slide-right-leave-active,
+  .slide-right-move,
+  .fade-transition-enter-active,
+  .fade-transition-leave-active,
+  .fade-enter-active,
+  .fade-leave-active,
+  .fade-slide-leave-active,
+  .fade-slide-enter-active,
+  .fade-down-enter-active,
+  .fade-down-leave-active,
+  .fade-scale-leave-active,
+  .fade-scale-enter-active,
+  .fade-up-enter-active,
+  .fade-up-leave-active,
+  .collapse-transition,
+  .collapse-transition-leave-active,
+  .collapse-transition-enter-active {
+    transition-duration: 0.01ms !important;
+  }
+
+  .fade-slow,
+  .fade-slide-slow,
+  .fade-up-slow,
+  .fade-down-slow {
+    animation: none !important;
+  }
+}

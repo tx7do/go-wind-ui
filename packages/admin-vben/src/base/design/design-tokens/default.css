@@ -1,13 +1,14 @@
 :root {
   --font-family: -apple-system, blinkmacsystemfont, 'Segoe UI', roboto,
-    'Helvetica Neue', arial, 'Noto Sans', sans-serif, 'Apple Color Emoji',
+    'Helvetica Neue', arial, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans', sans-serif, 'Apple Color Emoji',
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
   /* Default background color of <body />...etc */
   --background: 0 0% 100%;
 
-  /* 主体区域背景色 */
-  --background-deep: 216 20.11% 95.47%;
+  /* 主体区域背景色（2026-12-08：对齐设计语言规范 §2.2 #F7F9FC） */
+  --background-deep: 216 45.5% 97.8%;
   /* 文字-主 = 设计语言规范 §2.2 的 #1F2937（gray-800）。原值 210 6% 21% = #323639
      是 shadcn 出厂 zinc 中性色，暗色侧已按 §2.3 对齐（dark.css:11 = #F8FAFC），
      浅色侧一直漏迁。其余内置主题预设各带一套中性色，不在此口径内。 */
@@ -71,8 +72,8 @@
   --heavy: 192deg 9.43% 89.61%;
   --heavy-foreground: var(--accent-foreground);
 
-  /* Default border color */
-  --border: 240 5.9% 90%;
+  /* Default border color（2026-12-08：对齐设计语言规范 §2.2 #E5EAF2） */
+  --border: 217 32% 92.4%;
 
   /* Border color for inputs such as <Input />, <Select />, <Textarea /> */
   --input: 240deg 5.88% 90%;

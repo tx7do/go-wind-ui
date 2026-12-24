@@ -101,10 +101,11 @@
  * ============================================ */
 
 :root {
-  --gowind-primary-text: color-mix(in srgb, hsl(var(--primary)) 90%, #0b0f19);
-  --gowind-success-text: color-mix(in srgb, hsl(var(--success)) 50%, #0b0f19);
-  --gowind-warning-text: color-mix(in srgb, hsl(var(--warning)) 50%, #0b0f19);
-  --gowind-danger-text: color-mix(in srgb, hsl(var(--destructive)) 70%, #0b0f19);
+  /* 2026-12-08：对齐设计语言规范 §2.1，改用 OKLCH 同色相高纯度深锚点混色，避免 sRGB 混黑墨发灰发脏 */
+  --gowind-primary-text: color-mix(in oklch, hsl(var(--primary)) 92%, #002b66);
+  --gowind-success-text: color-mix(in oklch, hsl(var(--success)) 30%, #046c4e);
+  --gowind-warning-text: color-mix(in oklch, hsl(var(--warning)) 20%, #a84900);
+  --gowind-danger-text: color-mix(in oklch, hsl(var(--destructive)) 45%, #b80d34);
 
   /* 实底语义色上的前景（现只用于开关轨道这类非按钮小字；危险实底按钮
      2026-10-15 起两态都走原生白字，§2.1）：白字在浅色 #FF3860 上只有 3.51:1，暗墨 5.46:1 */
@@ -118,10 +119,11 @@
 }
 
 html.dark {
-  --gowind-primary-text: color-mix(in srgb, hsl(var(--primary)) 70%, #ffffff);
-  --gowind-success-text: color-mix(in srgb, hsl(var(--success)) 90%, #ffffff);
-  --gowind-warning-text: color-mix(in srgb, hsl(var(--warning)) 90%, #ffffff);
-  --gowind-danger-text: color-mix(in srgb, hsl(var(--destructive)) 90%, #ffffff);
+  /* 2026-12-08：对齐设计语言规范 §2.1，暗色在 OKLCH 空间向 #FFFFFF 提亮 */
+  --gowind-primary-text: color-mix(in oklch, hsl(var(--primary)) 76%, #ffffff);
+  --gowind-success-text: color-mix(in oklch, hsl(var(--success)) 92%, #ffffff);
+  --gowind-warning-text: color-mix(in oklch, hsl(var(--warning)) 92%, #ffffff);
+  --gowind-danger-text: color-mix(in oklch, hsl(var(--destructive)) 88%, #ffffff);
 
   /* 暗色侧数字保持亮色：#22d3ee 在 L1 表面 9.82:1 */
   --metric-cyan: #22d3ee;

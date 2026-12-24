@@ -3,9 +3,9 @@ import type { ThemeConfig } from 'antd';
 /**
  * 浅色模式扩展色板 —— docs/design-language.md §2.2 的落地值
  *
- *   canvas #F1F3F6  页面画布（卡片在其上"浮起"）
+ *   canvas #F7F9FC  页面画布（清透微蓝瓷白，2026-12-08 由 #F1F3F6 提亮）
  *   surface #FFFFFF 卡片 / 表格容器 / 顶栏 / 侧栏
- *   border  #E4E4E7 通用边框（≈ zinc-200）
+ *   border  #E5EAF2 通用边框（冷灰蓝轻描边，2026-12-08 由 #E4E4E7 升级）
  *
  * 沿革：本文件 2026-10-16 之前不存在——react 端此前只有 darkTheme.ts 一套覆盖，浅色全部
  * 走 antd defaultAlgorithm 派生值（实测画布 #F5F5F5、卡片边框 #F0F0F0、卡片投影 none），
@@ -13,9 +13,9 @@ import type { ThemeConfig } from 'antd';
  * §2.2 开头那条"react 半 ✓ … 要严格对齐需新增一套 light tokens，未做，属新工作"记录的就是这里。
  */
 export const LIGHT_PALETTE = {
-  bgLayout: '#F1F3F6',
+  bgLayout: '#F7F9FC',
   bgSurface: '#FFFFFF',
-  borderCard: '#E4E4E7',
+  borderCard: '#E5EAF2',
 } as const;
 
 /**
