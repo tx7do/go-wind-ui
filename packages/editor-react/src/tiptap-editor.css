@@ -46,7 +46,7 @@
    会显出"两种暗色"，链接色 #60a5fa 也偏离 §2.1 主色派生的文字档。 */
 .tiptap-editor-dark {
   --tte-bg-primary: #111827 !important;
-  --tte-bg-secondary: #1c2128 !important;
+  --tte-bg-secondary: #161f30 !important;
   --tte-bg-tertiary: #1f2937 !important;
   --tte-text-primary: #f8fafc !important;
   --tte-text-secondary: #8b949e !important;
@@ -59,11 +59,11 @@
   --tte-blockquote-text: #8b949e !important;
   --tte-link: #4d97ee !important;
   --tte-link-hover: #7cb3f5 !important;
-  --tte-toolbar-bg: #1c2128 !important;
+  --tte-toolbar-bg: #161f30 !important;
   --tte-toolbar-btn: #dce3ed !important;
   --tte-toolbar-btn-hover: #1f2937 !important;
   --tte-toolbar-btn-active: #4d97ee !important;
-  --tte-statusbar-bg: #1c2128 !important;
+  --tte-statusbar-bg: #161f30 !important;
 }
 
 .tiptap-editor-dark {

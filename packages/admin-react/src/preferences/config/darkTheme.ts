@@ -6,7 +6,7 @@ import type { ThemeConfig } from 'antd';
  *   L0 #0B0F19  地面：全局大背景（暗夜蓝黑，最暗）
  *   L1 #111827  一楼：搜索卡片 + 抽屉 + 表格容器（gray-900，比大底微亮）
  *   L2 #161F33  二楼：输入框/下拉框（比卡片微亮，"浮起"式，避免黑洞感）
- *   L3 #1F2937  表头独立次级深色；#1C2128 下拉/弹窗浮层
+ *   L3 #1F2937  表头独立次级深色；#161F30 下拉/弹窗浮层（2026-12-29 由偏炭灰 #1C2128 调为冷海蓝微浮起）
  *
  * 主色 hsl(212 100% 45%)（#006BE6，见 docs/design-language.md）；文字基色 #F8FAFC；placeholder #6E7681
  */
@@ -14,7 +14,7 @@ export const DARK_PALETTE = {
   bgLayout: '#0B0F19',
   bgNav: '#111827',
   bgSurface: '#111827',
-  bgElevated: '#1C2128',
+  bgElevated: '#161F30',
   bgInset: '#111827',
   borderInput: 'rgba(148, 163, 184, 0.22)',
   borderInputHover: 'rgba(148, 163, 184, 0.4)',
@@ -43,7 +43,7 @@ export const darkThemeTokens: ThemeConfig['token'] = {
   // 一楼：卡片、抽屉、表格容器（比大底微亮）
   colorBgContainer: '#111827',
   // 浮层：下拉、弹窗
-  colorBgElevated: '#1C2128',
+  colorBgElevated: '#161F30',
   // 文字：明亮高级白为基，三阶灰拉开对比
   colorTextBase: '#F8FAFC',
   colorText: '#F8FAFC',
@@ -59,7 +59,7 @@ export const darkThemeTokens: ThemeConfig['token'] = {
   colorFillSecondary: 'rgba(255, 255, 255, 0.09)',
   colorFillTertiary: 'rgba(255, 255, 255, 0.05)',
   colorFillQuaternary: 'rgba(255, 255, 255, 0.03)',
-  // 浮层列表项 hover：默认派生自 colorFillTertiary（5% 白），在 #1C2128
+  // 浮层列表项 hover：默认派生自 colorFillTertiary（5% 白），在 #161F30
   // 浮层上几乎不可察；提到 8% 让 Select/Dropdown/Menu 等悬停可感知，
   // 仍保持"暗底 + 细亮显形"的克制风格（不加发光）
   controlItemBgHover: 'rgba(255, 255, 255, 0.08)',
@@ -127,10 +127,10 @@ export const darkThemeComponents: ThemeConfig['components'] = {
     // 只改后者时暗色侧栏纹丝不动（#000c17 依旧），这就是本条注释存在的理由。
     darkSubMenuItemBg: 'transparent',
     subMenuItemBg: 'transparent',
-    // 折叠后弹出的子菜单浮层是「浮层」，取 §2.3 的 #1C2128，不是 antd 出厂藏青 #001529。
+    // 折叠后弹出的子菜单浮层是「浮层」，取 §2.3 的 #161F30，不是 antd 出厂藏青 #001529。
     // 根 UL 有 SiderMenu/index.tsx:229 的 inline background:'transparent' 兜着，portal 里这一层没有。
     // 只补这一个键：实测弹层容器底读 --ant-menu-dark-popup-bg ← darkPopupBg；
     // darkItemBg → itemBg 只喂根 UL（已被 inline 盖住），动它属无据扩面。
-    darkPopupBg: '#1C2128',
+    darkPopupBg: '#161F30',
   },
 };
