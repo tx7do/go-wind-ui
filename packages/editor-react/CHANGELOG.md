@@ -1,5 +1,15 @@
 # @go-wind/editor-react
 
+## 0.2.5
+
+### Patch Changes
+
+- [`850a61c`](https://github.com/tx7do/go-wind-ui/commit/850a61c3372b8504e897b48b3752a6f429f7bf7c) Thanks [@tx7do](https://github.com/tx7do)! - fix(theme): align dark-mode floating popover surface from charcoal `#1C2128` to cool slate `#161F30`
+
+  - `@go-wind/admin-react`: update `DARK_PALETTE.bgElevated`, `darkThemeTokens.colorBgElevated`, and `Menu.darkPopupBg` to `#161F30`.
+  - `@go-wind/admin-vben`: update dark `--popover` token to `219.23deg 37.14% 13.73%` (`#161F30`).
+  - `@go-wind/editor-react`: update dark `--tte-bg-secondary`, `--tte-toolbar-bg`, and `--tte-statusbar-bg` to `#161f30`.
+
 ## 0.2.4
 
 ### Patch Changes

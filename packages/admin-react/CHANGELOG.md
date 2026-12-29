@@ -1,5 +1,20 @@
 # @go-wind/admin-react
 
+## 0.3.3
+
+### Patch Changes
+
+- [`850a61c`](https://github.com/tx7do/go-wind-ui/commit/850a61c3372b8504e897b48b3752a6f429f7bf7c) Thanks [@tx7do](https://github.com/tx7do)! - fix(theme): align dark-mode floating popover surface from charcoal `#1C2128` to cool slate `#161F30`
+
+  - `@go-wind/admin-react`: update `DARK_PALETTE.bgElevated`, `darkThemeTokens.colorBgElevated`, and `Menu.darkPopupBg` to `#161F30`.
+  - `@go-wind/admin-vben`: update dark `--popover` token to `219.23deg 37.14% 13.73%` (`#161F30`).
+  - `@go-wind/editor-react`: update dark `--tte-bg-secondary`, `--tte-toolbar-bg`, and `--tte-statusbar-bg` to `#161f30`.
+
+- [`f9698da`](https://github.com/tx7do/go-wind-ui/commit/f9698daa1670d447ea508bcc2ff2ba07d8f9109f) Thanks [@tx7do](https://github.com/tx7do)! - fix(theme): align light-mode tokens, OKLCH semantic text colors, CJK font stack and reduced-motion rules with design-language 2026-12-08
+
+  - `@go-wind/admin-react`: update `LIGHT_PALETTE` `bgLayout` (`#F1F3F6` → `#F7F9FC`) and `borderCard` (`#E4E4E7` → `#E5EAF2`).
+  - `@go-wind/admin-vben`: add CJK font fallbacks to `--font-family`, update `--background-deep` (`#F7F9FC`) and `--border` (`#E5EAF2`), upgrade `--gowind-{primary,success,warning,danger}-text` to OKLCH high-purity deep-anchor `color-mix`, and add `@media (prefers-reduced-motion: reduce)` in `transition.css`.
+
 ## 0.3.2
 
 ### Patch Changes
