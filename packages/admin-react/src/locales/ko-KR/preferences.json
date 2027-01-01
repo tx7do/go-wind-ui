@@ -1,0 +1,167 @@
+{
+  "title": "환경설정",
+  "subtitle": "환경설정 사용자 지정 및 실시간 미리보기",
+  "tabs": {
+    "appearance": "외관",
+    "layout": "레이아웃",
+    "shortcut": "단축키",
+    "general": "일반"
+  },
+  "actions": {
+    "reset": "초기화",
+    "close": "닫기",
+    "copySettings": "환경설정 복사",
+    "copyPreferencesSuccess": "복사 성공, 환경설정 변경분이 클립보드에 기록되었습니다",
+    "copyPreferencesFailed": "복사 실패, 클립보드를 사용할 수 없습니다",
+    "clearCacheAndLogout": "캐시 지우기 & 로그아웃"
+  },
+  "appearance": {
+    "theme": "테마",
+    "lightMode": "라이트",
+    "darkMode": "다크",
+    "followSystem": "시스템 설정 따르기",
+    "darkSidebar": "다크 사이드바",
+    "darkHeader": "다크 상단바",
+    "builtinThemes": "기본 제공 테마",
+    "themes": {
+      "default": "기본",
+      "violet": "바이올렛",
+      "pink": "벚꽃 핑크",
+      "yellow": "레몬 옐로",
+      "skyBlue": "하늘색",
+      "green": "연한 녹색",
+      "zinc": "아연 회색",
+      "deepGreen": "짙은 녹색",
+      "deepBlue": "짙은 파란색",
+      "orange": "주황색",
+      "rose": "로즈 레드",
+      "neutral": "중성색",
+      "slate": "슬레이트 그레이",
+      "gray": "중간 회색",
+      "custom": "사용자 지정"
+    },
+    "radius": "모서리 둥글기",
+    "other": "기타",
+    "colorWeakMode": "색약 모드",
+    "colorGrayMode": "회색 모드"
+  },
+  "layout": {
+    "layout": "레이아웃",
+    "content": "콘텐츠",
+    "modes": {
+      "sidebarNav": "세로",
+      "sidebarMixedNav": "2단 메뉴",
+      "headerNav": "가로",
+      "mixedNav": "혼합 메뉴",
+      "fullContent": "콘텐츠 전체 화면"
+    },
+    "content": "콘텐츠",
+    "contentModes": {
+      "wide": "가변폭",
+      "compact": "고정폭"
+    },
+    "sidebar": "사이드바",
+    "showSidebar": "사이드바 표시",
+    "collapseMenu": "메뉴 접기",
+    "collapseShowTitle": "접힌 상태에서 메뉴 이름 표시",
+    "width": "너비",
+    "header": "상단바",
+    "showHeader": "상단바 표시",
+    "mode": "모드",
+    "headerModes": {
+      "fixed": "고정",
+      "auto": "자동",
+      "static": "정적"
+    },
+    "navigationMenu": "내비게이션 메뉴",
+    "menuStyle": "내비게이션 메뉴 스타일",
+    "menuStyles": {
+      "rounded": "둥근",
+      "plain": "단순"
+    },
+    "menuSplit": "내비게이션 메뉴 분리",
+    "accordionMode": "사이드바 내비게이션 메뉴 아코디언 모드",
+    "breadcrumb": "브레드크럼 내비게이션",
+    "enableBreadcrumb": "브레드크럼 내비게이션 사용",
+    "hideWhenOnlyOne": "하나만 있을 때 숨기기",
+    "showIcon": "브레드크럼 아이콘 표시",
+    "showHomeButton": "홈 버튼 표시",
+    "breadcrumbStyle": "브레드크럼 스타일",
+    "breadcrumbStyles": {
+      "normal": "일반",
+      "background": "배경"
+    },
+    "tabbar": "탭바",
+    "enableTabbar": "탭바 활성화",
+    "persistTabs": "탭 유지",
+    "draggableSort": "드래그 정렬 활성화",
+    "showTabbarIcon": "탭바 아이콘 표시",
+    "showMoreButton": "더 보기 버튼 표시",
+    "showMaximizeButton": "최대화 버튼 표시",
+    "tabbarStyle": "탭 스타일",
+    "tabbarStyles": {
+      "chrome": "Chrome",
+      "card": "카드",
+      "brisk": "경쾌함",
+      "plain": "간결"
+    },
+    "widgets": "위젯",
+    "globalSearch": "전체 검색 활성화",
+    "themeToggle": "테마 전환 활성화",
+    "languageToggle": "언어 전환 활성화",
+    "fullscreen": "전체 화면 활성화",
+    "notification": "알림 활성화",
+    "lockScreen": "화면 잠금 활성화",
+    "sidebarToggle": "사이드바 전환 활성화",
+    "refresh": "새로고침 활성화",
+    "preferencesPosition": "환경설정 위치",
+    "positions": {
+      "auto": "자동",
+      "fixed": "고정",
+      "hidden": "숨김"
+    },
+    "footer": "하단바",
+    "showFooter": "하단바 표시",
+    "fixedAtBottom": "하단 고정",
+    "copyright": "저작권",
+    "enableCopyright": "저작권 활성화",
+    "companyName": "회사명",
+    "companySite": "회사 웹사이트",
+    "date": "날짜",
+    "icpNumber": "ICP 등록 번호",
+    "icpLink": "ICP 웹사이트 링크"
+  },
+  "shortcut": {
+    "global": "전역",
+    "shortcutKeys": "단축키",
+    "globalSearch": "전체 검색",
+    "logout": "로그아웃",
+    "lockScreen": "화면 잠금"
+  },
+  "general": {
+    "general": "일반",
+    "language": "언어",
+    "languages": {
+      "zhCN": "简体中文",
+      "enUS": "English",
+      "zhTW": "繁體中文",
+      "jaJP": "日本語",
+      "koKR": "한국어",
+      "esES": "Español",
+      "frFR": "Français"
+    },
+    "dynamicTitle": "동적 제목",
+    "watermark": "워터마크",
+    "checkUpdates": "정기 업데이트 확인",
+    "animation": "애니메이션",
+    "progressBar": "페이지 전환 진행 표시줄",
+    "loading": "페이지 전환 로딩",
+    "pageTransition": "페이지 전환 애니메이션",
+    "transitions": {
+      "fade": "페이드",
+      "fadeDown": "페이드 다운",
+      "fadeSlide": "페이드 슬라이드",
+      "fadeUp": "페이드 업"
+    }
+  }
+}

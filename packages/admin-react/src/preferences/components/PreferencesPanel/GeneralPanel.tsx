@@ -3,6 +3,12 @@ import { Select, Switch } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { usePreferencesStore } from '../../store';
 import type { SupportedLanguagesType } from '../../types';
+import {
+  getConfiguredLocales,
+  localeKeySuffix,
+  supportedLocales,
+  type LocaleOption,
+} from '../../../locales';
 import './GeneralPanel.style.less';
 
 /** 页面切换动画选项 */
@@ -13,15 +19,25 @@ const TRANSITION_OPTIONS = [
   { label: 'general.transitions.fadeUp', value: 'fade-up', icon: '⬆️' },
 ];
 
-/** 语言选项 */
-const LANGUAGE_OPTIONS = [
-  { label: 'general.languages.zhCN', value: 'zh-CN' },
-  { label: 'general.languages.enUS', value: 'en-US' },
-];
+export interface GeneralPanelProps {
+  /** 可选：宿主传入的语言下拉选项；未传时取 configureLocales()，再回退包内 supportedLocales */
+  locales?: readonly LocaleOption[];
+}
 
-export const GeneralPanel: React.FC = () => {
+export const GeneralPanel: React.FC<GeneralPanelProps> = ({ locales }) => {
   const { preferences, setPreferences } = usePreferencesStore();
   const { t } = useTranslation('preferences');
+
+  const sourceLocales = locales ?? getConfiguredLocales();
+  const languageOptions = sourceLocales
+    ? sourceLocales.map((opt) => ({
+        value: opt.value,
+        label: opt.label ?? t(`general.languages.${localeKeySuffix(opt.value)}`, { defaultValue: opt.value }),
+      }))
+    : supportedLocales.map((value) => ({
+        value,
+        label: t(`general.languages.${localeKeySuffix(value)}`),
+      }));
 
   const handleLanguageChange = (locale: SupportedLanguagesType) => {
     setPreferences({ app: { locale } });
@@ -36,7 +52,7 @@ export const GeneralPanel: React.FC = () => {
           <span>{t('general.language')}</span>
           <Select
             value={preferences.app.locale}
-            options={LANGUAGE_OPTIONS.map((opt) => ({ ...opt, label: t(opt.label) }))}
+            options={languageOptions}
             onChange={handleLanguageChange}
             style={{ width: 200 }}
           />

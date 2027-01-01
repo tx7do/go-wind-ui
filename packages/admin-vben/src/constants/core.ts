@@ -8,12 +8,14 @@ export const LOGIN_PATH = '/auth/login';
  */
 export const DEFAULT_HOME_PATH = '/analytics';
 
+import type { SupportedLanguagesType } from '../locales/typing';
+
 /**
  * Language option type
  */
 export interface LanguageOption {
   label: string;
-  value: 'en-US' | 'zh-CN';
+  value: SupportedLanguagesType;
 }
 
 /**
@@ -27,5 +29,25 @@ export const SUPPORT_LANGUAGES: LanguageOption[] = [
   {
     label: 'English',
     value: 'en-US',
+  },
+  {
+    label: '繁體中文',
+    value: 'zh-TW',
+  },
+  {
+    label: '日本語',
+    value: 'ja-JP',
+  },
+  {
+    label: '한국어',
+    value: 'ko-KR',
+  },
+  {
+    label: 'Español',
+    value: 'es-ES',
+  },
+  {
+    label: 'Français',
+    value: 'fr-FR',
   },
 ];

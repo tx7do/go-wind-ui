@@ -13,9 +13,9 @@
           "
         >
           <ElOption
-            v-for="opt in LANGUAGE_OPTIONS"
+            v-for="opt in languageOptions"
             :key="opt.value"
-            :label="t(`preferences.${opt.label}`)"
+            :label="opt.label"
             :value="opt.value"
           />
         </ElSelect>
@@ -119,9 +119,21 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
 import { ElSwitch, ElSelect, ElOption } from "element-plus";
 import { useI18n } from '../../../i18n';
 import { preferences, updatePreferences } from "../../index";
+import {
+  getConfiguredLocales,
+  localeKeySuffix,
+  supportedLocales,
+  type LocaleOption,
+} from "../../../locales";
+
+const props = defineProps<{
+  /** 可选：宿主传入的语言下拉选项；未传时取 configureLocales()，再回退包内 supportedLocales */
+  locales?: readonly LocaleOption[];
+}>();
 
 const { t } = useI18n();
 
@@ -132,10 +144,24 @@ const TRANSITION_OPTIONS = [
   { label: "general.transitions.fadeUp", value: "fade-up" },
 ];
 
-const LANGUAGE_OPTIONS = [
-  { label: "general.languages.zhCN", value: "zh-CN" },
-  { label: "general.languages.enUS", value: "en-US" },
-];
+// 语言选项：优先外部 props.locales → configureLocales() → 包内 7 语
+const languageOptions = computed(() => {
+  const source = props.locales ?? getConfiguredLocales();
+  if (source && source.length > 0) {
+    return source.map((opt) => {
+      const key = `preferences.general.languages.${localeKeySuffix(opt.value)}`;
+      const translated = t(key);
+      return {
+        value: opt.value,
+        label: opt.label ?? (translated !== key ? translated : opt.value),
+      };
+    });
+  }
+  return supportedLocales.map((value) => ({
+    value,
+    label: t(`preferences.general.languages.${localeKeySuffix(value)}`),
+  }));
+});
 </script>
 
 <style scoped lang="scss">

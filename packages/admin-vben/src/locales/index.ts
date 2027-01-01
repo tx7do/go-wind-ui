@@ -1,4 +1,6 @@
 import {
+  configureLocales,
+  getConfiguredLocales,
   i18n,
   loadLocaleMessages,
   loadLocalesMap,
@@ -12,6 +14,8 @@ const $te = i18n.global.te;
 export {
   $t,
   $te,
+  configureLocales,
+  getConfiguredLocales,
   i18n,
   loadLocaleMessages,
   loadLocalesMap,
@@ -19,7 +23,9 @@ export {
   setupI18n,
 };
 export {
+  type BuiltinLocale,
   type ImportLocaleFn,
+  type LocaleOption,
   type LocaleSetupOptions,
   type SupportedLanguagesType,
 } from './typing';

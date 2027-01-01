@@ -13,10 +13,9 @@ export type LoginExpiredModeType = "modal" | "page";
 export type AccessModeType = "backend" | "frontend";
 
 /**
- * 支持的语言类型
- * 与应用使用的语言值保持一致
+ * 支持的语言类型（与 locales 的 supportedLocales 同源）
  */
-export type SupportedLanguagesType = "zh-CN" | "en-US";
+export type SupportedLanguagesType = import("../../locales").SupportedLocale;
 
 /**
  * 布局方式

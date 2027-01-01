@@ -15,7 +15,7 @@ import type {
   ThemeModeType,
 } from '../../base/typings';
 
-type SupportedLanguagesType = 'en-US' | 'zh-CN';
+type SupportedLanguagesType = import('../../locales/typing').SupportedLanguagesType;
 
 interface AppPreferences {
   /** 权限模式 */

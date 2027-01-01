@@ -3,6 +3,7 @@ import type { Locale } from 'vue-i18n';
 import type {
   ImportLocaleFn,
   LoadMessageFn,
+  LocaleOption,
   LocaleSetupOptions,
   SupportedLanguagesType,
 } from './typing';
@@ -30,6 +31,26 @@ import preferencesEn from './langs/en-US/preferences.json';
 import preferencesZh from './langs/zh-CN/preferences.json';
 import uiEn from './langs/en-US/ui.json';
 import uiZh from './langs/zh-CN/ui.json';
+import authenticationZhTw from './langs/zh-TW/authentication.json';
+import commonZhTw from './langs/zh-TW/common.json';
+import preferencesZhTw from './langs/zh-TW/preferences.json';
+import uiZhTw from './langs/zh-TW/ui.json';
+import authenticationJaJp from './langs/ja-JP/authentication.json';
+import commonJaJp from './langs/ja-JP/common.json';
+import preferencesJaJp from './langs/ja-JP/preferences.json';
+import uiJaJp from './langs/ja-JP/ui.json';
+import authenticationKoKr from './langs/ko-KR/authentication.json';
+import commonKoKr from './langs/ko-KR/common.json';
+import preferencesKoKr from './langs/ko-KR/preferences.json';
+import uiKoKr from './langs/ko-KR/ui.json';
+import authenticationEsEs from './langs/es-ES/authentication.json';
+import commonEsEs from './langs/es-ES/common.json';
+import preferencesEsEs from './langs/es-ES/preferences.json';
+import uiEsEs from './langs/es-ES/ui.json';
+import authenticationFrFr from './langs/fr-FR/authentication.json';
+import commonFrFr from './langs/fr-FR/common.json';
+import preferencesFrFr from './langs/fr-FR/preferences.json';
+import uiFrFr from './langs/fr-FR/ui.json';
 
 const modules: Record<string, () => Promise<{ default: unknown }>> = {
   './langs/en-US/authentication.json': async () => ({ default: authenticationEn }),
@@ -40,6 +61,26 @@ const modules: Record<string, () => Promise<{ default: unknown }>> = {
   './langs/zh-CN/preferences.json': async () => ({ default: preferencesZh }),
   './langs/en-US/ui.json': async () => ({ default: uiEn }),
   './langs/zh-CN/ui.json': async () => ({ default: uiZh }),
+  './langs/zh-TW/authentication.json': async () => ({ default: authenticationZhTw }),
+  './langs/zh-TW/common.json': async () => ({ default: commonZhTw }),
+  './langs/zh-TW/preferences.json': async () => ({ default: preferencesZhTw }),
+  './langs/zh-TW/ui.json': async () => ({ default: uiZhTw }),
+  './langs/ja-JP/authentication.json': async () => ({ default: authenticationJaJp }),
+  './langs/ja-JP/common.json': async () => ({ default: commonJaJp }),
+  './langs/ja-JP/preferences.json': async () => ({ default: preferencesJaJp }),
+  './langs/ja-JP/ui.json': async () => ({ default: uiJaJp }),
+  './langs/ko-KR/authentication.json': async () => ({ default: authenticationKoKr }),
+  './langs/ko-KR/common.json': async () => ({ default: commonKoKr }),
+  './langs/ko-KR/preferences.json': async () => ({ default: preferencesKoKr }),
+  './langs/ko-KR/ui.json': async () => ({ default: uiKoKr }),
+  './langs/es-ES/authentication.json': async () => ({ default: authenticationEsEs }),
+  './langs/es-ES/common.json': async () => ({ default: commonEsEs }),
+  './langs/es-ES/preferences.json': async () => ({ default: preferencesEsEs }),
+  './langs/es-ES/ui.json': async () => ({ default: uiEsEs }),
+  './langs/fr-FR/authentication.json': async () => ({ default: authenticationFrFr }),
+  './langs/fr-FR/common.json': async () => ({ default: commonFrFr }),
+  './langs/fr-FR/preferences.json': async () => ({ default: preferencesFrFr }),
+  './langs/fr-FR/ui.json': async () => ({ default: uiFrFr }),
 };
 
 const { setSimpleLocale } = useSimpleLocale();
@@ -49,6 +90,15 @@ const localesMap = loadLocalesMapFromDir(
   modules,
 );
 let loadMessages: LoadMessageFn;
+let configuredLocales: readonly LocaleOption[] | null = null;
+
+function configureLocales(locales?: readonly LocaleOption[] | null) {
+  configuredLocales = locales && locales.length > 0 ? [...locales] : null;
+}
+
+function getConfiguredLocales(): readonly LocaleOption[] | undefined {
+  return configuredLocales ?? undefined;
+}
 
 /**
  * Load locale modules
@@ -116,11 +166,19 @@ function loadLocalesMapFromDir(
 function setI18nLanguage(locale: Locale) {
   i18n.global.locale.value = locale;
 
-  document?.querySelector('html')?.setAttribute('lang', locale);
+  const html = document?.querySelector('html');
+  html?.setAttribute('lang', locale);
+  const dir = configuredLocales?.find((item) => item.value === locale)?.dir;
+  if (dir) {
+    html?.setAttribute('dir', dir);
+  }
 }
 
 async function setupI18n(app: App, options: LocaleSetupOptions = {}) {
   const { defaultLocale = 'zh-CN' } = options;
+  if (options.locales) {
+    configureLocales(options.locales);
+  }
   // app可以自行扩展一些第三方库和组件库的国际化
   loadMessages = options.loadMessages || (async () => ({}));
   app.use(i18n);
@@ -159,6 +217,8 @@ async function loadLocaleMessages(lang: SupportedLanguagesType) {
 }
 
 export {
+  configureLocales,
+  getConfiguredLocales,
   i18n,
   loadLocaleMessages,
   loadLocalesMap,

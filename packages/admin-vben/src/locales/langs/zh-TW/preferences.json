@@ -1,0 +1,169 @@
+{
+  "title": "偏好設定",
+  "subtitle": "自訂偏好設定 & 即時預覽",
+  "resetTitle": "重設偏好設定",
+  "resetTip": "資料有變化，點選可進行重設",
+  "resetSuccess": "重設偏好設定成功",
+  "appearance": "外觀",
+  "layout": "佈局",
+  "content": "內容",
+  "other": "其它",
+  "wide": "流式",
+  "compact": "定寬",
+  "followSystem": "跟隨系統",
+  "vertical": "垂直",
+  "verticalTip": "側邊垂直選單模式",
+  "horizontal": "水平",
+  "horizontalTip": "水平選單模式，選單全部顯示在頂部",
+  "twoColumn": "雙列選單",
+  "twoColumnTip": "垂直雙列選單模式",
+  "mixedMenu": "混合選單",
+  "mixedMenuTip": "垂直水平選單共存",
+  "fullContent": "內容全螢幕",
+  "fullContentTip": "不顯示任何選單，只顯示內容主體",
+  "normal": "常規",
+  "plain": "樸素",
+  "rounded": "圓潤",
+  "copyPreferences": "複製偏好設定",
+  "copyPreferencesSuccessTitle": "複製成功",
+  "copyPreferencesSuccess": "複製成功，請在 app 下的 `src/preferences.ts`內進行覆蓋",
+  "clearAndLogout": "清空快取 & 登出",
+  "mode": "模式",
+  "general": "通用",
+  "language": "語言",
+  "dynamicTitle": "動態標題",
+  "watermark": "水印",
+  "checkUpdates": "定時檢查更新",
+  "position": {
+    "title": "偏好設定位置",
+    "header": "頂欄",
+    "auto": "自動",
+    "fixed": "固定"
+  },
+  "sidebar": {
+    "title": "側邊欄",
+    "width": "寬度",
+    "visible": "顯示側邊欄",
+    "collapsed": "摺疊選單",
+    "collapsedShowTitle": "摺疊顯示選單名"
+  },
+  "tabbar": {
+    "title": "標籤欄",
+    "enable": "啟用標籤欄",
+    "icon": "顯示標籤欄圖示",
+    "showMore": "顯示更多按鈕",
+    "showMaximize": "顯示最大化按鈕",
+    "persist": "持久化標籤頁",
+    "draggable": "啟動拖曳排序",
+    "styleType": {
+      "title": "標籤頁風格",
+      "chrome": "谷歌",
+      "card": "卡片",
+      "plain": "樸素",
+      "brisk": "輕快"
+    },
+    "contextMenu": {
+      "reload": "重新載入",
+      "close": "關閉",
+      "pin": "固定",
+      "unpin": "取消固定",
+      "closeLeft": "關閉左側標籤頁",
+      "closeRight": "關閉右側標籤頁",
+      "closeOther": "關閉其它標籤頁",
+      "closeAll": "關閉全部標籤頁",
+      "openInNewWindow": "在新視窗開啟",
+      "maximize": "最大化",
+      "restoreMaximize": "還原"
+    }
+  },
+  "navigationMenu": {
+    "title": "導航選單",
+    "style": "導航選單風格",
+    "accordion": "側邊導航選單手風琴模式",
+    "split": "導航選單分離",
+    "splitTip": "開啟時，側邊欄顯示頂欄對應選單的子選單"
+  },
+  "breadcrumb": {
+    "title": "麵包屑導航",
+    "enable": "開啟麵包屑導航",
+    "icon": "顯示麵包屑圖示",
+    "home": "顯示首頁按鈕",
+    "style": "麵包屑風格",
+    "hideOnlyOne": "僅有一個時隱藏",
+    "background": "背景"
+  },
+  "animation": {
+    "title": "動畫",
+    "loading": "頁面切換 Loading",
+    "transition": "頁面切換動畫",
+    "progress": "頁面切換進度條"
+  },
+  "theme": {
+    "title": "主題",
+    "radius": "圓角",
+    "light": "淺色",
+    "dark": "深色",
+    "darkSidebar": "深色側邊欄",
+    "darkHeader": "深色頂欄",
+    "weakMode": "色弱模式",
+    "grayMode": "灰色模式",
+    "builtin": {
+      "title": "內建主題",
+      "default": "預設",
+      "violet": "紫羅蘭",
+      "pink": "櫻花粉",
+      "rose": "玫瑰紅",
+      "skyBlue": "天藍色",
+      "deepBlue": "深藍色",
+      "green": "淺綠色",
+      "deepGreen": "深綠色",
+      "orange": "橙黃色",
+      "yellow": "檸檬黃",
+      "zinc": "鋅色灰",
+      "neutral": "中性色",
+      "slate": "石板灰",
+      "gray": "中灰色",
+      "custom": "自訂"
+    }
+  },
+  "header": {
+    "title": "頂欄",
+    "modeStatic": "靜止",
+    "modeFixed": "固定",
+    "modeAuto": "自動隱藏和顯示",
+    "modeAutoScroll": "滾動隱藏和顯示",
+    "visible": "顯示頂欄"
+  },
+  "footer": {
+    "title": "底欄",
+    "visible": "顯示底欄",
+    "fixed": "固定在底部"
+  },
+  "copyright": {
+    "title": "版權",
+    "enable": "啟用版權",
+    "companyName": "公司名",
+    "companySiteLink": "公司主頁",
+    "date": "日期",
+    "icp": "ICP 備案號",
+    "icpLink": "ICP 網站連結"
+  },
+  "shortcutKeys": {
+    "title": "快捷鍵",
+    "global": "全域性",
+    "search": "全域性搜尋",
+    "logout": "登出",
+    "preferences": "偏好設定"
+  },
+  "widget": {
+    "title": "小部件",
+    "globalSearch": "啟用全域性搜尋",
+    "fullscreen": "啟用全螢幕",
+    "themeToggle": "啟用主題切換",
+    "languageToggle": "啟用語言切換",
+    "notification": "啟用通知",
+    "sidebarToggle": "啟用側邊欄切換",
+    "lockScreen": "啟用鎖屏",
+    "refresh": "啟用重新整理"
+  }
+}

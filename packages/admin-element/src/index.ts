@@ -28,7 +28,7 @@ export * from "@go-wind/admin-core";
 
 // i18n 引擎（setupI18n 资源注入）与框架文案模块
 export * from "./i18n";
-export { coreLocaleModules } from "./locales";
+export * from "./locales";
 
 // 主题/偏好（PreferenceManager + use-preferences + CSS 变量 + PreferencesPanel + theme 工具）
 export * from "./preferences";

@@ -3,8 +3,21 @@ import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { ConfigProvider, Watermark, theme as antdTheme, type ThemeConfig } from 'antd';
 import zhCN from 'antd/locale/zh_CN';
 import enUS from 'antd/locale/en_US';
-// import jaJP from 'antd/locale/ja_JP';
-import { ProConfigProvider, enUSIntl, zhCNIntl } from '@ant-design/pro-components';
+import zhTW from 'antd/locale/zh_TW';
+import jaJP from 'antd/locale/ja_JP';
+import koKR from 'antd/locale/ko_KR';
+import esES from 'antd/locale/es_ES';
+import frFR from 'antd/locale/fr_FR';
+import {
+  ProConfigProvider,
+  enUSIntl,
+  zhCNIntl,
+  zhTWIntl,
+  jaJPIntl,
+  koKRIntl,
+  esESIntl,
+  frFRIntl,
+} from '@ant-design/pro-components';
 import i18n from 'i18next';
 
 import { usePreferencesStore } from '../../store';
@@ -19,21 +32,52 @@ import {
 import { SECONDARY_TEXT_DARK, SECONDARY_TEXT_LIGHT } from '../../config/constants';
 import { mixColor } from '../../../utils/color';
 import type { SupportedLanguagesType } from '../../types';
+import {
+  getConfiguredLocales,
+  type LocaleOption,
+} from '../../../locales';
 
 export interface ThemeProviderProps {
   children: React.ReactNode;
+  /** 可选：宿主注入的语言配置列表（用于扩展 antd/ProComponents 语言包及 RTL dir） */
+  locales?: readonly LocaleOption[];
+  /** 可选：按语言代码额外注入或覆盖 antd 语言包 */
+  antdLocales?: Record<string, any>;
+  /** 可选：按语言代码额外注入或覆盖 ProComponents Intl 语言包 */
+  proIntlLocales?: Record<string, typeof zhCNIntl>;
 }
 
-const localeMap: Record<SupportedLanguagesType, any> = {
+const localeMap: Record<string, any> = {
   'zh-CN': zhCN,
   'en-US': enUS,
+  'zh-TW': zhTW,
+  'ja-JP': jaJP,
+  'ko-KR': koKR,
+  'es-ES': esES,
+  'fr-FR': frFR,
+};
+
+// ProComponents 内置 Intl 语言包（未知语言在取值处回落 zhCNIntl）
+const proIntlMap: Record<string, typeof zhCNIntl> = {
+  'zh-CN': zhCNIntl,
+  'en-US': enUSIntl,
+  'zh-TW': zhTWIntl,
+  'ja-JP': jaJPIntl,
+  'ko-KR': koKRIntl,
+  'es-ES': esESIntl,
+  'fr-FR': frFRIntl,
 };
 
 /**
  * 全局主题提供者
  * 负责：AntD 主题动态切换、系统深色模式同步、CSS 滤镜、水印、国际化
  */
-export const ThemeProvider = ({ children }: ThemeProviderProps) => {
+export const ThemeProvider = ({
+  children,
+  locales,
+  antdLocales,
+  proIntlLocales,
+}: ThemeProviderProps) => {
   // 1. 精确订阅偏好设置（分别订阅 theme 和 app 模块）
   const themePrefs = usePreferencesStore((state) => state.preferences.theme);
   const appPrefs = usePreferencesStore((state) => state.preferences.app);
@@ -170,13 +214,38 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
     }
   }, [appPrefs.colorWeakMode, appPrefs.colorGrayMode]);
 
-  // 6. 国际化配置
-  const locale = localeMap[appPrefs.locale] ?? zhCN;
+  // 6. 国际化配置（优先使用宿主注入的 antdLocales / locales[i].antdLocale）
+  const activeLocaleOption = useMemo(() => {
+    const list = locales ?? getConfiguredLocales();
+    return list?.find((item) => item.value === appPrefs.locale);
+  }, [locales, appPrefs.locale]);
+
+  useEffect(() => {
+    const dir = activeLocaleOption?.dir;
+    if (!dir) return;
+    const root = document.documentElement;
+    const prev = root.getAttribute('dir');
+    root.setAttribute('dir', dir);
+    return () => {
+      if (prev) root.setAttribute('dir', prev);
+      else root.removeAttribute('dir');
+    };
+  }, [activeLocaleOption?.dir]);
+
+  const locale =
+    antdLocales?.[appPrefs.locale] ??
+    activeLocaleOption?.antdLocale ??
+    localeMap[appPrefs.locale] ??
+    zhCN;
 
   // 6.1 ProComponents 搜索表单按钮文案统一为「搜索」（内置 zh_CN 是「查询」），
-  //     其余文案透传对应内置语言包
+  //     其余文案透传对应内置或宿主注入语言包（未知值回落 zh-CN）
   const proIntl = useMemo(() => {
-    const base = appPrefs.locale === 'en-US' ? enUSIntl : zhCNIntl;
+    const base =
+      proIntlLocales?.[appPrefs.locale] ??
+      activeLocaleOption?.proIntl ??
+      proIntlMap[appPrefs.locale] ??
+      zhCNIntl;
     return {
       locale: base.locale,
       getMessage: (id: string, defaultMessage: string) =>
@@ -184,7 +253,7 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
           ? i18n.t('button.search', { ns: 'common' })
           : base.getMessage(id, defaultMessage),
     };
-  }, [appPrefs.locale]);
+  }, [appPrefs.locale, proIntlLocales, activeLocaleOption?.proIntl]);
 
   // 7. 水印内容
   const watermarkText = appPrefs.watermark ? `${appPrefs.name} ${appPrefs.version}` : '';

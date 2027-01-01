@@ -2,6 +2,11 @@ import { computed } from "vue";
 
 import zhCn from "element-plus/es/locale/lang/zh-cn";
 import en from "element-plus/es/locale/lang/en";
+import zhTw from "element-plus/es/locale/lang/zh-tw";
+import ja from "element-plus/es/locale/lang/ja";
+import ko from "element-plus/es/locale/lang/ko";
+import es from "element-plus/es/locale/lang/es";
+import fr from "element-plus/es/locale/lang/fr";
 
 import { preferencesManager } from "./preferences";
 import { isDarkTheme } from "./update-css-variables";
@@ -42,10 +47,15 @@ function usePreferences() {
     return preferences.app.locale;
   });
 
-  // Element Plus 语言包映射
+  // Element Plus 语言包映射（7 语；未知语言回落简体中文）
   const elementPlusLocales: Record<string, any> = {
     "zh-cn": zhCn,
     "en-us": en,
+    "zh-tw": zhTw,
+    "ja-jp": ja,
+    "ko-kr": ko,
+    "es-es": es,
+    "fr-fr": fr,
   };
 
   /**
