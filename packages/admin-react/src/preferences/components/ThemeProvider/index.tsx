@@ -1,23 +1,9 @@
 import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 
 import { ConfigProvider, Watermark, theme as antdTheme, type ThemeConfig } from 'antd';
-import zhCN from 'antd/locale/zh_CN';
-import enUS from 'antd/locale/en_US';
-import zhTW from 'antd/locale/zh_TW';
-import jaJP from 'antd/locale/ja_JP';
-import koKR from 'antd/locale/ko_KR';
-import esES from 'antd/locale/es_ES';
-import frFR from 'antd/locale/fr_FR';
-import {
-  ProConfigProvider,
-  enUSIntl,
-  zhCNIntl,
-  zhTWIntl,
-  jaJPIntl,
-  koKRIntl,
-  esESIntl,
-  frFRIntl,
-} from '@ant-design/pro-components';
+import { ProConfigProvider, zhCNIntl } from '@ant-design/pro-components';
+
+import { antdLocaleMap, proIntlMap } from '../../component-locales';
 import i18n from 'i18next';
 
 import { usePreferencesStore } from '../../store';
@@ -47,26 +33,8 @@ export interface ThemeProviderProps {
   proIntlLocales?: Record<string, typeof zhCNIntl>;
 }
 
-const localeMap: Record<string, any> = {
-  'zh-CN': zhCN,
-  'en-US': enUS,
-  'zh-TW': zhTW,
-  'ja-JP': jaJP,
-  'ko-KR': koKR,
-  'es-ES': esES,
-  'fr-FR': frFR,
-};
-
-// ProComponents 内置 Intl 语言包（未知语言在取值处回落 zhCNIntl）
-const proIntlMap: Record<string, typeof zhCNIntl> = {
-  'zh-CN': zhCNIntl,
-  'en-US': enUSIntl,
-  'zh-TW': zhTWIntl,
-  'ja-JP': jaJPIntl,
-  'ko-KR': koKRIntl,
-  'es-ES': esESIntl,
-  'fr-FR': frFRIntl,
-};
+// 组件库语言包（14 语）统一走共享映射（../component-locales.ts）
+const localeMap = antdLocaleMap;
 
 /**
  * 全局主题提供者
@@ -236,7 +204,7 @@ export const ThemeProvider = ({
     antdLocales?.[appPrefs.locale] ??
     activeLocaleOption?.antdLocale ??
     localeMap[appPrefs.locale] ??
-    zhCN;
+    localeMap['zh-CN'];
 
   // 6.1 ProComponents 搜索表单按钮文案统一为「搜索」（内置 zh_CN 是「查询」），
   //     其余文案透传对应内置或宿主注入语言包（未知值回落 zh-CN）

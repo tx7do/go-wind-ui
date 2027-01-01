@@ -1,0 +1,166 @@
+{
+  "title": "التفضيلات",
+  "subtitle": "تخصيص التفضيلات ومعاينة مباشرة",
+  "tabs": {
+    "appearance": "المظهر",
+    "layout": "التخطيط",
+    "shortcut": "الاختصارات",
+    "general": "عام"
+  },
+  "actions": {
+    "reset": "إعادة تعيين",
+    "close": "إغلاق",
+    "copySettings": "نسخ الإعدادات",
+    "copyPreferencesSuccess": "تم النسخ: فروقات التفضيلات أصبحت في الحافظة الآن",
+    "copyPreferencesFailed": "فشل النسخ: الحافظة غير متاحة",
+    "clearCacheAndLogout": "مسح الذاكرة المؤقتة وتسجيل الخروج"
+  },
+  "appearance": {
+    "theme": "السمة",
+    "lightMode": "فاتح",
+    "darkMode": "داكن",
+    "followSystem": "تلقائي",
+    "darkSidebar": "شريط جانبي داكن",
+    "darkHeader": "شريط علوي داكن",
+    "builtinThemes": "سمات مدمجة",
+    "themes": {
+      "default": "افتراضي",
+      "violet": "بنفسجي",
+      "pink": "وردي",
+      "yellow": "أصفر",
+      "skyBlue": "أزرق سماوي",
+      "green": "أخضر",
+      "zinc": "رمادي معدني",
+      "deepGreen": "أخضر داكن",
+      "deepBlue": "أزرق داكن",
+      "orange": "برتقالي",
+      "rose": "أحمر وردي",
+      "neutral": "محايد",
+      "slate": "رمادي أردوازي",
+      "gray": "رمادي",
+      "custom": "مخصص"
+    },
+    "radius": "استدارة الزوايا",
+    "other": "أخرى",
+    "colorWeakMode": "وضع ضعف الألوان",
+    "colorGrayMode": "وضع رمادي"
+  },
+  "layout": {
+    "layout": "التخطيط",
+    "content": "المحتوى",
+    "modes": {
+      "sidebarNav": "عمودي",
+      "sidebarMixedNav": "عمودان",
+      "headerNav": "أفقي",
+      "mixedNav": "قائمة مختلطة",
+      "fullContent": "محتوى كامل"
+    },
+    "contentModes": {
+      "wide": "عريض",
+      "compact": "مضغوط"
+    },
+    "sidebar": "الشريط الجانبي",
+    "showSidebar": "إظهار الشريط الجانبي",
+    "collapseMenu": "طي القائمة",
+    "collapseShowTitle": "إظهار العنوان عند الطي",
+    "width": "العرض",
+    "header": "الشريط العلوي",
+    "showHeader": "إظهار الشريط العلوي",
+    "mode": "الوضع",
+    "headerModes": {
+      "fixed": "ثابت",
+      "auto": "تلقائي",
+      "static": "ساكن"
+    },
+    "navigationMenu": "قائمة التنقل",
+    "menuStyle": "نمط القائمة",
+    "menuStyles": {
+      "rounded": "مستدير",
+      "plain": "بسيط"
+    },
+    "menuSplit": "تقسيم القائمة",
+    "accordionMode": "وضع الأكورديون",
+    "breadcrumb": "مسار التنقل",
+    "enableBreadcrumb": "تفعيل مسار التنقل",
+    "hideWhenOnlyOne": "الإخفاء عند وجود عنصر واحد",
+    "showIcon": "إظهار الأيقونة",
+    "showHomeButton": "إظهار زر الرئيسية",
+    "breadcrumbStyle": "نمط مسار التنقل",
+    "breadcrumbStyles": {
+      "normal": "عادي",
+      "background": "بخلفية"
+    },
+    "tabbar": "شريط علامات التبويب",
+    "enableTabbar": "تفعيل شريط علامات التبويب",
+    "persistTabs": "حفظ علامات التبويب",
+    "draggableSort": "فرز بالسحب",
+    "showTabbarIcon": "إظهار أيقونة علامة التبويب",
+    "showMoreButton": "إظهار زر المزيد",
+    "showMaximizeButton": "إظهار زر التكبير",
+    "tabbarStyle": "نمط علامات التبويب",
+    "tabbarStyles": {
+      "chrome": "Chrome",
+      "card": "بطاقة",
+      "brisk": "خفيف",
+      "plain": "بسيط"
+    },
+    "widgets": "الأدوات",
+    "globalSearch": "البحث الشامل",
+    "themeToggle": "تبديل السمة",
+    "languageToggle": "تبديل اللغة",
+    "fullscreen": "ملء الشاشة",
+    "notification": "الإشعارات",
+    "lockScreen": "قفل الشاشة",
+    "sidebarToggle": "تبديل الشريط الجانبي",
+    "refresh": "التحديث",
+    "preferencesPosition": "موضع التفضيلات",
+    "positions": {
+      "auto": "تلقائي",
+      "fixed": "ثابت",
+      "hidden": "مخفي"
+    },
+    "footer": "التذييل",
+    "showFooter": "إظهار التذييل",
+    "fixedAtBottom": "تثبيت في الأسفل",
+    "copyright": "حقوق النشر",
+    "enableCopyright": "تفعيل حقوق النشر",
+    "companyName": "اسم الشركة",
+    "companySite": "موقع الشركة",
+    "date": "التاريخ",
+    "icpNumber": "رقم ICP",
+    "icpLink": "رابط ICP"
+  },
+  "shortcut": {
+    "global": "عالمي",
+    "shortcutKeys": "مفاتيح الاختصار",
+    "globalSearch": "البحث الشامل",
+    "logout": "تسجيل الخروج",
+    "lockScreen": "قفل الشاشة"
+  },
+  "general": {
+    "general": "عام",
+    "language": "اللغة",
+    "languages": {
+      "zhCN": "简体中文",
+      "enUS": "English",
+      "zhTW": "繁體中文",
+      "jaJP": "日本語",
+      "koKR": "한국어",
+      "esES": "Español",
+      "frFR": "Français"
+    },
+    "dynamicTitle": "عنوان ديناميكي",
+    "watermark": "علامة مائية",
+    "checkUpdates": "التحقق من التحديثات",
+    "animation": "الحركات",
+    "progressBar": "شريط تقدم انتقال الصفحة",
+    "loading": "تحميل انتقال الصفحة",
+    "pageTransition": "حركة انتقال الصفحة",
+    "transitions": {
+      "fade": "تلاشٍ",
+      "fadeDown": "تلاشٍ للأسفل",
+      "fadeSlide": "تلاشٍ منزلق",
+      "fadeUp": "تلاشٍ للأعلى"
+    }
+  }
+}

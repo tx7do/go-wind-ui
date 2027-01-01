@@ -1,11 +1,6 @@
 import type { ResourceLanguage } from 'i18next';
 import enUS from './en-US';
 import zhCN from './zh-CN';
-import zhTW from './zh-TW';
-import jaJP from './ja-JP';
-import koKR from './ko-KR';
-import esES from './es-ES';
-import frFR from './fr-FR';
 
 /**
  * 包支持的全部 UI 语言。数组顺序即语言菜单的展示顺序，首项为回退语言。
@@ -21,13 +16,19 @@ export const supportedLocales = [
   'ko-KR',
   'es-ES',
   'fr-FR',
+  'ar-SA',
+  'de-DE',
+  'pt-BR',
+  'ru-RU',
+  'vi-VN',
+  'th-TH',
+  'id-ID',
 ] as const;
 
 export type BuiltinLocale = (typeof supportedLocales)[number];
 
 /**
- * 支持的 UI 语言类型：内置 7 语保留自动补全，同时允许宿主传入任意 BCP-47 字符串
- * （如 'de-DE'、'pt-BR'、'ru-RU'、'ar-SA'）。
+ * 支持的 UI 语言类型：内置 14 语保留自动补全，同时允许宿主传入任意 BCP-47 字符串。
  */
 export type SupportedLocale = BuiltinLocale | (string & {});
 
@@ -53,14 +54,14 @@ export const FALLBACK_LOCALE: BuiltinLocale = 'zh-CN';
 let configuredLocales: readonly LocaleOption[] | null = null;
 
 /**
- * 注册宿主自定义的语言列表（可选）。未调用时包内组件默认使用 7 语内置列表。
+ * 注册宿主自定义的语言列表（可选）。未调用时包内组件默认使用 14 语内置列表。
  */
 export const configureLocales = (locales?: readonly LocaleOption[] | null): void => {
   configuredLocales = locales && locales.length > 0 ? [...locales] : null;
 };
 
 /**
- * 获取当前生效的语言配置列表（若宿主未注册则返回 undefined，由调用方回退内置 7 语）。
+ * 获取当前生效的语言配置列表（若宿主未注册则返回 undefined，由调用方回退内置 14 语）。
  */
 export const getConfiguredLocales = (): readonly LocaleOption[] | undefined =>
   configuredLocales ?? undefined;
@@ -83,16 +84,76 @@ export const localeKeySuffix = (locale: string): string => {
 /**
  * 包内置的框架命名空间文案（common/auth/editor/preferences）。
  * 宿主把业务命名空间与之合并后传给 initI18n——同名命名空间宿主可整体覆盖。
+ *
+ * 只有回退语与第二基准静态内置；其余语言一律走 coreLocaleLoaders 懒加载。
+ * 静态导入全部语言会把 14 语 core 文案整体打进宿主启动图，破坏宿主的
+ * 「语言包按需加载」语义（宿主启动只应拉初始语言 + 回退语）。
  */
-export const coreResources: Record<BuiltinLocale, ResourceLanguage> &
-  Partial<Record<string, ResourceLanguage>> = {
+export const coreResources: Partial<Record<SupportedLocale, ResourceLanguage>> = {
   'zh-CN': zhCN,
   'en-US': enUS,
-  'zh-TW': zhTW,
-  'ja-JP': jaJP,
-  'ko-KR': koKR,
-  'es-ES': esES,
-  'fr-FR': frFR,
+};
+
+/**
+ * 全量语言懒加载器（含 zh-CN/en-US，宿主可对任何语言统一走 loader）。
+ * 动态 import 使每种语言的 4 个命名空间 JSON 打成独立 chunk：宿主在切换
+ * 语言前 await 对应 loader 即可保证切换瞬间文案就绪。
+ */
+export const coreLocaleLoaders: Record<BuiltinLocale, () => Promise<ResourceLanguage>> &
+  Partial<Record<string, () => Promise<ResourceLanguage>>> = {
+  'zh-CN': () => import('./zh-CN').then((m) => m.default as ResourceLanguage),
+  'en-US': () => import('./en-US').then((m) => m.default as ResourceLanguage),
+  'zh-TW': () => import('./zh-TW').then((m) => m.default as ResourceLanguage),
+  'ja-JP': () => import('./ja-JP').then((m) => m.default as ResourceLanguage),
+  'ko-KR': () => import('./ko-KR').then((m) => m.default as ResourceLanguage),
+  'es-ES': () => import('./es-ES').then((m) => m.default as ResourceLanguage),
+  'fr-FR': () => import('./fr-FR').then((m) => m.default as ResourceLanguage),
+  'ar-SA': () => import('./ar-SA').then((m) => m.default as ResourceLanguage),
+  'de-DE': () => import('./de-DE').then((m) => m.default as ResourceLanguage),
+  'pt-BR': () => import('./pt-BR').then((m) => m.default as ResourceLanguage),
+  'ru-RU': () => import('./ru-RU').then((m) => m.default as ResourceLanguage),
+  'vi-VN': () => import('./vi-VN').then((m) => m.default as ResourceLanguage),
+  'th-TH': () => import('./th-TH').then((m) => m.default as ResourceLanguage),
+  'id-ID': () => import('./id-ID').then((m) => m.default as ResourceLanguage),
+};
+
+/**
+ * 语言母语名（不随界面语言变化）：语言菜单 / 偏好面板展示用。
+ * 宿主的 localeOptions（含旗帜、RTL 标记）以此为准的扩展形态。
+ */
+export const localeNativeNames: Record<BuiltinLocale, string> & Partial<Record<string, string>> = {
+  'zh-CN': '简体中文',
+  'en-US': 'English',
+  'zh-TW': '繁體中文',
+  'ja-JP': '日本語',
+  'ko-KR': '한국어',
+  'es-ES': 'Español',
+  'fr-FR': 'Français',
+  'ar-SA': 'العربية',
+  'de-DE': 'Deutsch',
+  'pt-BR': 'Português',
+  'ru-RU': 'Русский',
+  'vi-VN': 'Tiếng Việt',
+  'th-TH': 'ไทย',
+  'id-ID': 'Bahasa Indonesia',
+};
+
+/** 语言旗帜 emoji（语言菜单展示用，母语名不随界面语言变化） */
+export const localeFlags: Record<BuiltinLocale, string> & Partial<Record<string, string>> = {
+  'zh-CN': '🇨🇳',
+  'en-US': '🇺🇸',
+  'zh-TW': '🇹🇼',
+  'ja-JP': '🇯🇵',
+  'ko-KR': '🇰🇷',
+  'es-ES': '🇪🇸',
+  'fr-FR': '🇫🇷',
+  'ar-SA': '🇸🇦',
+  'de-DE': '🇩🇪',
+  'pt-BR': '🇧🇷',
+  'ru-RU': '🇷🇺',
+  'vi-VN': '🇻🇳',
+  'th-TH': '🇹🇭',
+  'id-ID': '🇮🇩',
 };
 
 export const CORE_NAMESPACES = Object.keys(zhCN);

@@ -1,0 +1,166 @@
+{
+  "title": "Tùy chọn",
+  "subtitle": "Tùy chỉnh cài đặt & xem trước trực tiếp",
+  "tabs": {
+    "appearance": "Giao diện",
+    "layout": "Bố cục",
+    "shortcut": "Phím tắt",
+    "general": "Chung"
+  },
+  "actions": {
+    "reset": "Đặt lại",
+    "close": "Đóng",
+    "copySettings": "Sao chép cài đặt",
+    "copyPreferencesSuccess": "Đã sao chép: phần khác biệt tùy chọn hiện đã nằm trong clipboard",
+    "copyPreferencesFailed": "Sao chép thất bại: clipboard không khả dụng",
+    "clearCacheAndLogout": "Xóa bộ nhớ đệm & đăng xuất"
+  },
+  "appearance": {
+    "theme": "Chủ đề",
+    "lightMode": "Sáng",
+    "darkMode": "Tối",
+    "followSystem": "Tự động",
+    "darkSidebar": "Thanh bên tối",
+    "darkHeader": "Đầu trang tối",
+    "builtinThemes": "Chủ đề tích hợp sẵn",
+    "themes": {
+      "default": "Mặc định",
+      "violet": "Tím",
+      "pink": "Hồng",
+      "yellow": "Vàng",
+      "skyBlue": "Xanh da trời",
+      "green": "Xanh lá",
+      "zinc": "Xám kẽm",
+      "deepGreen": "Xanh lá đậm",
+      "deepBlue": "Xanh dương đậm",
+      "orange": "Cam",
+      "rose": "Hồng sen",
+      "neutral": "Trung tính",
+      "slate": "Xám xanh",
+      "gray": "Xám",
+      "custom": "Tùy chỉnh"
+    },
+    "radius": "Độ bo góc",
+    "other": "Khác",
+    "colorWeakMode": "Chế độ cho người mù màu",
+    "colorGrayMode": "Chế độ xám"
+  },
+  "layout": {
+    "layout": "Bố cục",
+    "content": "Nội dung",
+    "modes": {
+      "sidebarNav": "Dọc",
+      "sidebarMixedNav": "Hai cột",
+      "headerNav": "Ngang",
+      "mixedNav": "Menu hỗn hợp",
+      "fullContent": "Nội dung toàn phần"
+    },
+    "contentModes": {
+      "wide": "Rộng",
+      "compact": "Gọn"
+    },
+    "sidebar": "Thanh bên",
+    "showSidebar": "Hiện thanh bên",
+    "collapseMenu": "Thu gọn menu",
+    "collapseShowTitle": "Hiện tiêu đề khi thu gọn",
+    "width": "Độ rộng",
+    "header": "Đầu trang",
+    "showHeader": "Hiện đầu trang",
+    "mode": "Chế độ",
+    "headerModes": {
+      "fixed": "Cố định",
+      "auto": "Tự động",
+      "static": "Tĩnh"
+    },
+    "navigationMenu": "Menu điều hướng",
+    "menuStyle": "Kiểu menu",
+    "menuStyles": {
+      "rounded": "Bo tròn",
+      "plain": "Giản dị"
+    },
+    "menuSplit": "Tách menu",
+    "accordionMode": "Chế độ accordion",
+    "breadcrumb": "Breadcrumb",
+    "enableBreadcrumb": "Bật breadcrumb",
+    "hideWhenOnlyOne": "Ẩn khi chỉ có một mục",
+    "showIcon": "Hiện biểu tượng",
+    "showHomeButton": "Hiện nút Trang chủ",
+    "breadcrumbStyle": "Kiểu breadcrumb",
+    "breadcrumbStyles": {
+      "normal": "Thường",
+      "background": "Nền"
+    },
+    "tabbar": "Thanh tab",
+    "enableTabbar": "Bật thanh tab",
+    "persistTabs": "Lưu tab",
+    "draggableSort": "Kéo thả sắp xếp",
+    "showTabbarIcon": "Hiện biểu tượng tab",
+    "showMoreButton": "Hiện nút xem thêm",
+    "showMaximizeButton": "Hiện nút phóng to",
+    "tabbarStyle": "Kiểu tab",
+    "tabbarStyles": {
+      "chrome": "Chrome",
+      "card": "Thẻ",
+      "brisk": "Nhẹ nhàng",
+      "plain": "Giản dị"
+    },
+    "widgets": "Tiện ích",
+    "globalSearch": "Tìm kiếm toàn cục",
+    "themeToggle": "Chuyển đổi chủ đề",
+    "languageToggle": "Chuyển đổi ngôn ngữ",
+    "fullscreen": "Toàn màn hình",
+    "notification": "Thông báo",
+    "lockScreen": "Khóa màn hình",
+    "sidebarToggle": "Chuyển đổi thanh bên",
+    "refresh": "Làm mới",
+    "preferencesPosition": "Vị trí tùy chọn",
+    "positions": {
+      "auto": "Tự động",
+      "fixed": "Cố định",
+      "hidden": "Ẩn"
+    },
+    "footer": "Chân trang",
+    "showFooter": "Hiện chân trang",
+    "fixedAtBottom": "Cố định dưới cùng",
+    "copyright": "Bản quyền",
+    "enableCopyright": "Bật bản quyền",
+    "companyName": "Tên công ty",
+    "companySite": "Trang web công ty",
+    "date": "Ngày",
+    "icpNumber": "Số ICP",
+    "icpLink": "Liên kết ICP"
+  },
+  "shortcut": {
+    "global": "Toàn cục",
+    "shortcutKeys": "Phím tắt",
+    "globalSearch": "Tìm kiếm toàn cục",
+    "logout": "Đăng xuất",
+    "lockScreen": "Khóa màn hình"
+  },
+  "general": {
+    "general": "Chung",
+    "language": "Ngôn ngữ",
+    "languages": {
+      "zhCN": "简体中文",
+      "enUS": "English",
+      "zhTW": "繁體中文",
+      "jaJP": "日本語",
+      "koKR": "한국어",
+      "esES": "Español",
+      "frFR": "Français"
+    },
+    "dynamicTitle": "Tiêu đề động",
+    "watermark": "Hình mờ",
+    "checkUpdates": "Kiểm tra cập nhật",
+    "animation": "Hoạt ảnh",
+    "progressBar": "Thanh tiến trình chuyển trang",
+    "loading": "Màn hình chờ chuyển trang",
+    "pageTransition": "Hiệu ứng chuyển trang",
+    "transitions": {
+      "fade": "Mờ dần",
+      "fadeDown": "Mờ dần xuống",
+      "fadeSlide": "Mờ dần trượt",
+      "fadeUp": "Mờ dần lên"
+    }
+  }
+}

@@ -2,24 +2,22 @@ import { Select } from 'antd';
 import { useLocaleSync } from '../../../i18n';
 import {
   getConfiguredLocales,
+  localeFlags,
+  localeNativeNames,
   supportedLocales,
   type LocaleOption,
 } from '../../../locales';
 import { usePreferencesStore } from '../../../preferences';
 
-// 内置语言菜单用各语言的母语名（不随界面语言变化）
-const localeLabels: Record<string, string> = {
-  'zh-CN': '🇨🇳 简体中文',
-  'en-US': '🇺🇸 English',
-  'zh-TW': '🇹🇼 繁體中文',
-  'ja-JP': '🇯🇵 日本語',
-  'ko-KR': '🇰🇷 한국어',
-  'es-ES': '🇪🇸 Español',
-  'fr-FR': '🇫🇷 Français',
+// 旗帜 + 母语名（不随界面语言变化），14 语单一事实源在 locales 注册表
+const localeLabel = (lng: string) => {
+  const flag = localeFlags[lng];
+  const name = localeNativeNames[lng] ?? lng;
+  return flag ? `${flag} ${name}` : name;
 };
 
 export interface LocaleSwitcherProps {
-  /** 可选：宿主传入的语言切换项；未传时取 configureLocales()，再回退包内 7 语 */
+  /** 可选：宿主传入的语言切换项；未传时取 configureLocales()，再回退包内 14 语 */
   locales?: readonly LocaleOption[];
 }
 
@@ -30,11 +28,11 @@ export const LocaleSwitcher = ({ locales }: LocaleSwitcherProps = {}) => {
     ? sourceLocales.map((item) => ({
         value: item.value,
         label: item.flag
-          ? `${item.flag} ${item.label ?? item.value}`
-          : (item.label ?? localeLabels[item.value] ?? item.value),
+          ? `${item.flag} ${item.label ?? localeNativeNames[item.value] ?? item.value}`
+          : (item.label ?? localeLabel(item.value)),
       }))
     : supportedLocales.map((lng) => ({
-        label: localeLabels[lng] ?? lng,
+        label: localeLabel(lng),
         value: lng,
       }));
 

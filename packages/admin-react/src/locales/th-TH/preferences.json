@@ -1,0 +1,166 @@
+{
+  "title": "การตั้งค่า",
+  "subtitle": "ปรับแต่งการตั้งค่าพร้อมดูตัวอย่างแบบเรียลไทม์",
+  "tabs": {
+    "appearance": "รูปลักษณ์",
+    "layout": "เลย์เอาต์",
+    "shortcut": "ทางลัด",
+    "general": "ทั่วไป"
+  },
+  "actions": {
+    "reset": "รีเซ็ต",
+    "close": "ปิด",
+    "copySettings": "คัดลอกการตั้งค่า",
+    "copyPreferencesSuccess": "คัดลอกสำเร็จ: ส่วนต่างของการตั้งค่าอยู่ในคลิปบอร์ดแล้ว",
+    "copyPreferencesFailed": "คัดลอกไม่สำเร็จ: ไม่สามารถใช้คลิปบอร์ดได้",
+    "clearCacheAndLogout": "ล้างแคชและออกจากระบบ"
+  },
+  "appearance": {
+    "theme": "ธีม",
+    "lightMode": "สว่าง",
+    "darkMode": "มืด",
+    "followSystem": "อัตโนมัติ",
+    "darkSidebar": "แถบด้านข้างมืด",
+    "darkHeader": "แถบด้านบนมืด",
+    "builtinThemes": "ธีมในตัว",
+    "themes": {
+      "default": "ค่าเริ่มต้น",
+      "violet": "ม่วง",
+      "pink": "ชมพู",
+      "yellow": "เหลือง",
+      "skyBlue": "ฟ้า",
+      "green": "เขียว",
+      "zinc": "เทาสังกะสี",
+      "deepGreen": "เขียวเข้ม",
+      "deepBlue": "น้ำเงินเข้ม",
+      "orange": "ส้ม",
+      "rose": "กุหลาบ",
+      "neutral": "กลาง",
+      "slate": "เทาหิน",
+      "gray": "เทา",
+      "custom": "กำหนดเอง"
+    },
+    "radius": "ความโค้งมน",
+    "other": "อื่น ๆ",
+    "colorWeakMode": "โหมดมองเห็นสีผิดปกติ",
+    "colorGrayMode": "โหมดระดับสีเทา"
+  },
+  "layout": {
+    "layout": "เลย์เอาต์",
+    "content": "เนื้อหา",
+    "modes": {
+      "sidebarNav": "แนวตั้ง",
+      "sidebarMixedNav": "สองคอลัมน์",
+      "headerNav": "แนวนอน",
+      "mixedNav": "เมนูผสม",
+      "fullContent": "เนื้อหาเต็มจอ"
+    },
+    "contentModes": {
+      "wide": "กว้าง",
+      "compact": "กระชับ"
+    },
+    "sidebar": "แถบด้านข้าง",
+    "showSidebar": "แสดงแถบด้านข้าง",
+    "collapseMenu": "ยุบเมนู",
+    "collapseShowTitle": "แสดงชื่อเมื่อยุบ",
+    "width": "ความกว้าง",
+    "header": "แถบด้านบน",
+    "showHeader": "แสดงแถบด้านบน",
+    "mode": "โหมด",
+    "headerModes": {
+      "fixed": "คงที่",
+      "auto": "อัตโนมัติ",
+      "static": "นิ่ง"
+    },
+    "navigationMenu": "เมนูนำทาง",
+    "menuStyle": "สไตล์เมนู",
+    "menuStyles": {
+      "rounded": "โค้งมน",
+      "plain": "เรียบ"
+    },
+    "menuSplit": "แยกเมนู",
+    "accordionMode": "โหมดแอกคอร์เดียน",
+    "breadcrumb": "เบรดครัมบ์",
+    "enableBreadcrumb": "เปิดใช้เบรดครัมบ์",
+    "hideWhenOnlyOne": "ซ่อนเมื่อมีเพียงรายการเดียว",
+    "showIcon": "แสดงไอคอน",
+    "showHomeButton": "แสดงปุ่มหน้าแรก",
+    "breadcrumbStyle": "สไตล์เบรดครัมบ์",
+    "breadcrumbStyles": {
+      "normal": "ปกติ",
+      "background": "มีพื้นหลัง"
+    },
+    "tabbar": "แถบแท็บ",
+    "enableTabbar": "เปิดใช้แถบแท็บ",
+    "persistTabs": "จดจำแท็บไว้",
+    "draggableSort": "ลากเรียงได้",
+    "showTabbarIcon": "แสดงไอคอนแท็บ",
+    "showMoreButton": "แสดงปุ่มเพิ่มเติม",
+    "showMaximizeButton": "แสดงปุ่มขยายใหญ่สุด",
+    "tabbarStyle": "สไตล์แท็บ",
+    "tabbarStyles": {
+      "chrome": "Chrome",
+      "card": "การ์ด",
+      "brisk": "สดใส",
+      "plain": "เรียบ"
+    },
+    "widgets": "วิดเจ็ต",
+    "globalSearch": "ค้นหาทั่วทั้งระบบ",
+    "themeToggle": "สลับธีม",
+    "languageToggle": "สลับภาษา",
+    "fullscreen": "เต็มหน้าจอ",
+    "notification": "การแจ้งเตือน",
+    "lockScreen": "ล็อกหน้าจอ",
+    "sidebarToggle": "สลับแถบด้านข้าง",
+    "refresh": "รีเฟรช",
+    "preferencesPosition": "ตำแหน่งปุ่มตั้งค่า",
+    "positions": {
+      "auto": "อัตโนมัติ",
+      "fixed": "คงที่",
+      "hidden": "ซ่อน"
+    },
+    "footer": "ส่วนท้าย",
+    "showFooter": "แสดงส่วนท้าย",
+    "fixedAtBottom": "ตรึงไว้ด้านล่าง",
+    "copyright": "ลิขสิทธิ์",
+    "enableCopyright": "เปิดใช้ข้อความลิขสิทธิ์",
+    "companyName": "ชื่อบริษัท",
+    "companySite": "เว็บไซต์บริษัท",
+    "date": "วันที่",
+    "icpNumber": "เลขที่ ICP",
+    "icpLink": "ลิงก์ ICP"
+  },
+  "shortcut": {
+    "global": "ทั่วทั้งระบบ",
+    "shortcutKeys": "ปุ่มลัด",
+    "globalSearch": "ค้นหาทั่วทั้งระบบ",
+    "logout": "ออกจากระบบ",
+    "lockScreen": "ล็อกหน้าจอ"
+  },
+  "general": {
+    "general": "ทั่วไป",
+    "language": "ภาษา",
+    "languages": {
+      "zhCN": "简体中文",
+      "enUS": "English",
+      "zhTW": "繁體中文",
+      "jaJP": "日本語",
+      "koKR": "한국어",
+      "esES": "Español",
+      "frFR": "Français"
+    },
+    "dynamicTitle": "ชื่อหน้าแบบไดนามิก",
+    "watermark": "ลายน้ำ",
+    "checkUpdates": "ตรวจสอบการอัปเดต",
+    "animation": "ภาพเคลื่อนไหว",
+    "progressBar": "แถบความคืบหน้าเปลี่ยนหน้า",
+    "loading": "การโหลดระหว่างเปลี่ยนหน้า",
+    "pageTransition": "ภาพเคลื่อนไหวเปลี่ยนหน้า",
+    "transitions": {
+      "fade": "จางเข้า",
+      "fadeDown": "จางเข้าเลื่อนลง",
+      "fadeSlide": "จางเข้าเลื่อนข้าง",
+      "fadeUp": "จางเข้าเลื่อนขึ้น"
+    }
+  }
+}

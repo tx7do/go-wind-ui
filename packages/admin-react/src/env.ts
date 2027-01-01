@@ -5,12 +5,29 @@
  */
 let devMode = false;
 let apiBaseUrl = '';
+// 语言包懒加载钩子：宿主语言包按需加载时注入（如 react 宿主 ensureLocaleBundle），
+// useLocaleSync 在 changeLanguage 之前 await 它，保证切换瞬间文案就绪。
+let ensureLocaleBundle: ((locale: string) => Promise<void>) | undefined;
 
-export function configureAdminRuntime(options: { isDev?: boolean; apiBaseUrl?: string } = {}): void {
+export function configureAdminRuntime(
+  options: {
+    isDev?: boolean;
+    apiBaseUrl?: string;
+    ensureLocaleBundle?: (locale: string) => Promise<void>;
+  } = {},
+): void {
   devMode = Boolean(options.isDev);
   if (options.apiBaseUrl !== undefined) {
     apiBaseUrl = options.apiBaseUrl;
   }
+  if (options.ensureLocaleBundle !== undefined) {
+    ensureLocaleBundle = options.ensureLocaleBundle;
+  }
+}
+
+/** 语言包懒加载钩子取值（未注入 = undefined，useLocaleSync 直接切换） */
+export function getEnsureLocaleBundle(): ((locale: string) => Promise<void>) | undefined {
+  return ensureLocaleBundle;
 }
 
 /** 宿主是否处于开发环境（用于 dev-only 诊断告警，生产恒为 false） */

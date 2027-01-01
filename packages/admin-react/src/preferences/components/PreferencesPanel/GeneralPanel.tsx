@@ -2,13 +2,13 @@ import React from 'react';
 import { Select, Switch } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { usePreferencesStore } from '../../store';
-import type { SupportedLanguagesType } from '../../types';
 import {
   getConfiguredLocales,
-  localeKeySuffix,
+  localeNativeNames,
   supportedLocales,
   type LocaleOption,
 } from '../../../locales';
+import type { SupportedLanguagesType } from '../../types';
 import './GeneralPanel.style.less';
 
 /** 页面切换动画选项 */
@@ -32,11 +32,11 @@ export const GeneralPanel: React.FC<GeneralPanelProps> = ({ locales }) => {
   const languageOptions = sourceLocales
     ? sourceLocales.map((opt) => ({
         value: opt.value,
-        label: opt.label ?? t(`general.languages.${localeKeySuffix(opt.value)}`, { defaultValue: opt.value }),
+        label: opt.label ?? localeNativeNames[opt.value] ?? opt.value,
       }))
     : supportedLocales.map((value) => ({
         value,
-        label: t(`general.languages.${localeKeySuffix(value)}`),
+        label: localeNativeNames[value] ?? value,
       }));
 
   const handleLanguageChange = (locale: SupportedLanguagesType) => {
