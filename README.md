@@ -1,8 +1,16 @@
-# go-wind-ui
+<div align="center">
 
+# GoWind UI
 
+**Framework-generic admin UI building blocks of the GoWind ecosystem — Vue 3 / React 19 packages that never bind to a backend convention**
+
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Vue](https://img.shields.io/badge/Vue-3.x-4FC08D?logo=vuedotjs)](https://vuejs.org/)
+[![React](https://img.shields.io/badge/React-19.x-61DAFB?logo=react)](https://react.dev/)
 [![Last Commit](https://img.shields.io/github/last-commit/tx7do/go-wind-ui?style=flat-square)](https://github.com/tx7do/go-wind-ui/commits/main)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)](https://makeapullrequest.com)
+
+</div>
 
 Framework-generic admin UI building blocks from the [GoWind](https://github.com/tx7do/go-wind-admin) ecosystem — components that only depend on Vue / Element Plus / vxe-table, never on any particular backend convention.
 
